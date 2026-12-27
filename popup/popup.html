@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>学习助手设置</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<header><img src="../icons/icon-64.png" width="36" height="36" alt=""><h1>学习助手</h1><small id="version"></small>
+<label class="enable">启用面板<input type="checkbox" id="enabled"></label></header>
+<div class="stats"><div>今日有效播放<b id="today">—</b></div><div>近 7 天播放<b id="week">—</b></div></div>
+<nav aria-label="设置分组">
+<button aria-controls="plan" aria-pressed="true">学习计划</button>
+<button aria-controls="reading" aria-pressed="false">阅读与外观</button>
+<button aria-controls="other" aria-pressed="false">提醒与维护</button>
+</nav>
+<section id="plan">
+<label>计划范围<select id="sectionLimit"></select></label>
+<label>遇到文档自动滚屏<input type="checkbox" id="autoRead"></label>
+<label title="关闭后会等到视频自然结束">平台确认视频任务后接续<input type="checkbox" id="advanceOnConfirm"></label>
+<label>也阅读配套资料<input type="checkbox" id="includeExtras"></label>
+<label>单独播放时接续本节视频<input type="checkbox" id="continuous"></label>
+<p id="explain"></p>
+</section>
+<section id="reading" hidden>
+<label>滚屏时保持外层页面位置<input type="checkbox" id="keepPage"></label>
+<label>PDF 滚速（像素/秒）<input id="pdfSpeed" type="number" min="5" step="5"></label>
+<label>其他文档（像素/秒）<input id="scrollSpeed" type="number" min="5" step="5"></label>
+<label>面板主题<select id="theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+<button id="reset">展开并重置面板位置</button>
+</section>
+<section id="other" hidden>
+<label>计划结束时桌面提醒<input type="checkbox" id="finishAlerts"></label>
+<label>需要处理异常时桌面提醒<input type="checkbox" id="alerts"></label>
+<p>默认只显示工具栏标记。桌面提醒不包含课程名称，关闭两种提醒后撤销通知权限。</p>
+<label>调试日志<input type="checkbox" id="debug"></label>
+</section>
+<footer><small id="status" role="status">重载前请暂停，重载后刷新原课程页。</small>
+<button id="reload" title="请先暂停课程，重载后刷新学习通页面">重新加载扩展</button></footer>
+<script src="../utils/config.js"></script>
+<script src="../utils/activity.js"></script>
+<script src="popup.js"></script>
+</body></html>

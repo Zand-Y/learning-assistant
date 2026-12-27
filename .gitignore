@@ -1,0 +1,26 @@
+# 系统文件与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 本地凭证、签名材料、导出和浏览器配置
+.env*
+*.pem
+*.key
+*.p12
+*.crx
+*.har
+*.log
+*.zip
+*.trace
+*.local.*
+*.cookies
+diagnostics/
+profiles/
+playwright-report/
+test-results/
+node_modules/
+dist/
+work/

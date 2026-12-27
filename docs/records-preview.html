@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>学习记录中心 · v0.8.0 交互预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f9;color:#162b4d;font:14px/1.55 system-ui,sans-serif;display:flex;align-items:center;flex-direction:column;padding:30px 10px}
+main{width:min(100%,392px);background:white;border:1px solid #dbe4f2;border-radius:20px;box-shadow:0 10px 40px #20396113;overflow:hidden}
+header,section,footer{padding:16px 18px}header,.row,nav,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:15px}header{border-bottom:1px solid #e6ecf6}header span{color:#225cd4;background:#edf4ff;border-radius:6px;font-size:12px;padding:3px 7px}
+small,footer,p,summary em{font-size:12px;color:#556d8b;font-style:normal}select,button{font:inherit;font-size:13px;color:inherit;background:white;cursor:pointer;border-radius:7px;border:1px solid #dce4ef;padding:6px 8px}
+.stats{margin:14px 0 16px;display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0;background:#eff5ff;border-radius:12px;text-align:center}.stats b{display:block;font-size:21px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}.stats div:first-child b{color:#215cd6}
+#chart{display:flex;gap:6px;height:110px;margin:8px 0 0}#chart div{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;color:#576e8c;font-size:11px}i{width:55%;display:block;border-radius:4px 4px 0 0;background:#b5cefb;margin:4px 0}#chart div:last-child i{background:#235fdb}
+section+section{border-top:1px solid #e3ebf5}nav{gap:2px;background:#f2f5fa;border-radius:9px;padding:3px}button{background:none;border:none;padding:4px 9px;color:#50647d}button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #15345421;color:#205ad1;font-weight:600}
+#items{margin-top:8px}details{border-bottom:1px solid #e6edf6}details:last-child{border:none}summary{padding:13px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary span{flex:1}em{display:block;margin-top:3px}summary:after{content:'⌄';color:#677f9b}details[open] summary:after{transform:rotate(180deg)}
+.tag{font-size:11px;background:#edf4ff;color:#2557c3;padding:5px;border-radius:6px}.doc{background:#e2f5f0;color:#0a705d}details p{margin:0 0 12px 43px;padding:8px;background:#f6f9fc;border-radius:7px}footer{background:#f8fafd;border-top:1px solid #e6edf6;padding-block:12px}
+</style>
+<main>
+<header><h1>学习记录中心</h1><span>v0.8.0 · 示例数据</span></header>
+<section>
+<div class="row"><h2>有效播放时长</h2><select id="scope" aria-label="课程范围"><option value="all">本机全部课程</option><option value="0" selected>当前课程 · 数据结构</option><option value="1">计算机网络</option></select></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="row"><b>近 7 天</b><small>单位为分钟</small></div>
+<div id="chart"></div>
+</section>
+<section>
+<div class="row"><h2>最近学习</h2><nav aria-label="记录类型"><button aria-pressed="true">全部</button><button aria-pressed="false">视频</button><button aria-pressed="false">文档</button></nav></div>
+<div id="items" aria-live="polite"></div>
+</section>
+<footer>离线预览 · 点击记录可查看书签详情。所有数字均为示例，未读取浏览器学习记录。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const courses=[{name:'数据结构',previous:210,days:[18,32,0,46,25,12,34]},{name:'计算机网络',previous:45,days:[11,0,14,23,0,17,8]}];
+const rows=[
+ [0,'视频','二叉树的遍历','今天 16:42','18:20 / 32:00','本机累计 24 分钟 · 待页面核对'],
+ [0,'文档','树与森林 · 讲义','今天 15:36','第 12 / 38 页','PDF 阅读书签 · 待页面核对'],
+ [1,'视频','传输层基础','今天 10:15','08:00 / 25:30','本机累计 8 分钟 · 待页面核对'],
+ [0,'视频','栈和队列','昨天 20:14','22:30 / 22:30','已到片尾 · 待页面核对'],
+ [1,'文档','网络分层 · 习题讲解','昨天 18:07','第 6 / 12 页','PDF 阅读书签 · 待页面核对']
+];
+let kind='全部';
+const buttons=[...document.querySelectorAll('nav button')];
+function render(){
+ const inScope=i=>$('scope').value==='all'||Number($('scope').value)===i;
+ const group=courses.filter((_,i)=>inScope(i));
+ const days=Array.from({length:7},(_,i)=>group.reduce((sum,c)=>sum+c.days[i],0));
+ const week=days.reduce((a,b)=>a+b,0);
+ const totals=[days[6],week,week+group.reduce((sum,c)=>sum+c.previous,0)];
+ $('stats').innerHTML=['今日','近 7 天','本机累计'].map((s,i)=>'<div><small>'+s+'</small><b>'+Math.floor(totals[i]/60)+':'+String(totals[i]%60).padStart(2,'0')+'</b><small>时 / 分</small></div>').join('');
+ $('chart').innerHTML=days.map((n,i)=>'<div>'+n+'<i style="height:'+Math.max(1,n/Math.max(1,...days)*66)+'px"></i>'+['周一','周二','周三','周四','周五','昨天','今天'][i]+'</div>').join('');
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===kind)));
+ $('items').replaceChildren();
+ for(const [index,type,name,when,mark,hint] of rows){
+  if(!inScope(index)||(kind!=='全部'&&type!==kind))continue;
+  const detail=document.createElement('details');
+  detail.innerHTML='<summary><b class="tag '+(type==='文档'?'doc':'')+'">'+type+'</b><span><strong>'+name+'</strong><em>'+courses[index].name+' · '+when+'</em></span><small>'+mark+'</small></summary><p>'+hint+'</p>';
+  $('items').append(detail);
+ }
+}
+buttons.forEach(b=>b.onclick=()=>{kind=b.textContent;render()});
+$('scope').onchange=render;
+render();
+</script>
+</html>
