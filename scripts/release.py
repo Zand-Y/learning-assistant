@@ -28,6 +28,8 @@ source = runtime | {
     'README.md', 'PRIVACY.md', 'CHANGELOG.md', 'RELEASE.md', 'TESTING.md',
     '.github/workflows/check.yml', '.gitignore', 'scripts/release.py',
     'docs/records-preview.html', 'docs/v0.8.0.md',
+    'docs/guide.md', 'docs/development.md',
+    'docs/images/plan-and-records.png', 'docs/images/video-and-reading.png',
     'tests/browser.mjs', 'tests/webkit.swift', 'tests/sample.webm',
     'tests/records-ui.js', 'tests/popup-ui.js'
 }
