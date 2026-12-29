@@ -10,7 +10,8 @@
 
 <p align="center">
   <strong><a href="https://github.com/Zand-Y/learning-assistant/releases/download/v1.0.0/learning-assistant-v1.0.0-install.zip">下载 v1.0.0 安装包</a></strong>
-  &nbsp; · &nbsp; <a href="#安装教程">安装教程</a>
+  &nbsp; · &nbsp; <strong><a href="#ai-一键安装">AI 一键安装</a></strong>
+  &nbsp; · &nbsp; <a href="#手动安装">手动安装</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">使用指南</a>
   &nbsp; · &nbsp; <a href="https://github.com/Zand-Y/learning-assistant/releases/latest">最新版本</a>
 </p>
@@ -34,6 +35,20 @@
 ## 安装教程
 
 适用于桌面版 **Chrome** 和 **Microsoft Edge**。安装无需 Node.js 或 Python。
+
+### AI 一键安装
+
+如果电脑上的 AI 助手能下载文件、解压并操作浏览器，点击下方代码块右上角的复制按钮，把这句话发给它即可。
+
+```text
+请帮我从 https://github.com/Zand-Y/learning-assistant 下载最新正式版安装包，自动解压并安装到我的 Chrome 或 Edge 浏览器，启用插件并固定到工具栏，尽可能全自动完成，安装后告诉我如何使用。
+```
+
+如果浏览器要求你确认安装，请按提示操作。安装完成后，刷新已打开的学习通章节页，看到右侧的「学习助手」面板就可以开始使用了。
+
+如果 AI 只能帮你下载和解压，从下方[手动安装](#手动安装)的第 2 步接着操作即可。
+
+### 手动安装
 
 1. **下载并解压**　从 [正式版发布页](https://github.com/Zand-Y/learning-assistant/releases/tag/v1.0.0) 选择 [learning-assistant-v1.0.0-install.zip](https://github.com/Zand-Y/learning-assistant/releases/download/v1.0.0/learning-assistant-v1.0.0-install.zip)，解压到准备长期保留的文件夹。
 2. **打开扩展管理页**　把对应地址复制到浏览器地址栏，按回车后打开「开发者模式」。
